@@ -21,3 +21,5 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: npm run verify
+      - name: Check mobile navigation with Chrome
+        run: node --test test/mobile-navigation.browser.mjs
