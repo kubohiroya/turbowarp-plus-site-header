@@ -9,11 +9,13 @@
  * this leaves it alone.
  */
 import { TAG_NAME, defineHeader } from "./element.ts";
+import { migrateLegacyGuideNavigation } from "./guide-navigation.ts";
 
 export { TAG_NAME, TurboWarpPlusHeader, defineHeader } from "./element.ts";
 
 function mount(): void {
   defineHeader();
+  migrateLegacyGuideNavigation(document);
   if (document.querySelector(TAG_NAME)) return;
   document.body.prepend(document.createElement(TAG_NAME));
 }
