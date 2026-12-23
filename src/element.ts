@@ -114,9 +114,14 @@ export class TurboWarpPlusHeader extends HTMLElement {
     );
   };
 
+  private readonly onHashChange = (): void => {
+    this.render();
+  };
+
   connectedCallback(): void {
     const view = this.ownerDocument.defaultView;
     if (view && !this.media) {
+      view.addEventListener("hashchange", this.onHashChange);
       this.media = view.matchMedia("(prefers-color-scheme: dark)");
       this.media.addEventListener("change", this.onSchemeChange);
     }
@@ -124,6 +129,10 @@ export class TurboWarpPlusHeader extends HTMLElement {
   }
 
   disconnectedCallback(): void {
+    this.ownerDocument.defaultView?.removeEventListener(
+      "hashchange",
+      this.onHashChange,
+    );
     this.media?.removeEventListener("change", this.onSchemeChange);
     this.media = null;
   }

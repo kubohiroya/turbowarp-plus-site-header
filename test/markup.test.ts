@@ -149,6 +149,10 @@ test("the menu marks the part of the family a package belongs to", () => {
     ["turbowarp-plus-guides-git/", "Learn"],
     ["turbowarp-kamishibai-docs/", "Kamishibai"],
     ["turbowarp-zxing/", "Extensions"],
+    [
+      "turbowarp-plus-packages/dashboard.html#group-heading-extensions",
+      "Extensions",
+    ],
     ["turbowarp-extension-template/", "Develop"],
     ["turbowarp-plus-editor-git/", "Develop"],
     ["sb3-toolchain/", "Develop"],
@@ -183,4 +187,17 @@ test("the menu leads only to the family's own pages", () => {
   for (const { href } of FAMILY_MENU) {
     assert.ok(href.startsWith(`${PAGES}/turbowarp-`), href);
   }
+});
+
+test("the family menu opens the five primary destinations directly", () => {
+  assert.deepEqual(
+    FAMILY_MENU.map(({ href }) => href),
+    [
+      `${PAGES}/turbowarp-plus-editor/`,
+      `${PAGES}/turbowarp-plus-packages/courses.html`,
+      `${PAGES}/turbowarp-kamishibai-app/`,
+      `${PAGES}/turbowarp-plus-packages/dashboard.html#group-heading-extensions`,
+      `${PAGES}/turbowarp-plus-packages/dashboard.html`,
+    ],
+  );
 });
