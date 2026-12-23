@@ -1,3 +1,4 @@
+import { DEFAULT_INDEX_URL, resolveSection } from "./sections.ts";
 import type {
   AlternateLink,
   ResolveSiteOptions,
@@ -5,10 +6,9 @@ import type {
   SiteLanguage,
 } from "./types.ts";
 
+export { DEFAULT_INDEX_URL } from "./sections.ts";
 export const DEFAULT_OWNER = "kubohiroya";
 export const DEFAULT_SCOPE = "@kubohiroya";
-export const DEFAULT_INDEX_URL =
-  "https://kubohiroya.github.io/turbowarp-plus-packages/";
 
 /** The language segment these sites use for their Japanese pages. */
 const JA_SEGMENT = "ja";
@@ -144,6 +144,11 @@ export function resolveSite(
     alternateUrl,
     alternateLang: alternateUrl ? (lang === "ja" ? "en" : "ja") : null,
     indexUrl,
+    pageUrl: url.origin + url.pathname,
+    section:
+      options.section === undefined
+        ? resolveSection(url, repo)
+        : options.section,
     atIndex: sameDocument(url, indexUrl),
   };
 }

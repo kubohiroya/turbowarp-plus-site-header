@@ -1,5 +1,6 @@
 import { HEADER_CSS, renderHeaderContent } from "./markup.ts";
 import { resolveSite } from "./resolve.ts";
+import { isFamilySection } from "./sections.ts";
 import { LANGUAGE_EVENT } from "./types.ts";
 import type {
   AlternateLink,
@@ -80,6 +81,7 @@ export class TurboWarpPlusHeader extends HTMLElement {
     "theme",
     "guess-alternate",
     "lang-switch",
+    "section",
   ];
 
   private media: MediaQueryList | null = null;
@@ -149,6 +151,10 @@ export class TurboWarpPlusHeader extends HTMLElement {
     if (this.getAttribute("index")) {
       options.indexUrl = this.getAttribute("index") as string;
     }
+    // An unknown name is ignored rather than trusted, so a typo costs nothing.
+    const section = this.getAttribute("section");
+    if (section === "none") options.section = null;
+    else if (isFamilySection(section)) options.section = section;
     if (this.hasAttribute("guess-alternate")) options.guessAlternate = true;
     return options;
   }
