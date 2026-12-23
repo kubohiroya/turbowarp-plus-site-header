@@ -4,6 +4,12 @@ export type SiteLanguage = "en" | "ja";
 export type FamilySection =
   "create" | "learn" | "kamishibai" | "extensions" | "develop";
 
+/** A project that shows what a package does. */
+export interface Demo {
+  readonly projectUrl: string;
+  readonly title: string | null;
+}
+
 export interface AlternateLink {
   /** The `hreflang` value as written in the document. */
   readonly hreflang: string;
@@ -47,6 +53,8 @@ export interface ResolveSiteOptions {
    * repository's name; `null` marks none.
    */
   readonly section?: FamilySection | null;
+  /** The demo to open in the editor. */
+  readonly demo?: Demo | null;
 }
 
 export interface SiteContext {
@@ -64,6 +72,7 @@ export interface SiteContext {
   readonly pageUrl: string;
   /** The part of the family this page belongs to, for the menu. */
   readonly section: FamilySection | null;
+  readonly demo: Demo | null;
   /** True when this page is the index the brand links to. */
   readonly atIndex: boolean;
 }
@@ -86,6 +95,11 @@ export interface RenderHeaderOptions {
   readonly idPrefix?: string;
   readonly theme?: HeaderTheme;
   readonly langSwitch?: LanguageSwitch;
+  /**
+   * Leaves out the page's own row, for a site whose pages say where they are
+   * by other means, such as a breadcrumb.
+   */
+  readonly familyOnly?: boolean;
 }
 
 /** Fired on the element when a language button is pressed. */
@@ -100,4 +114,5 @@ export interface HeaderLabels {
   readonly language: string;
   readonly menu: string;
   readonly packageLinks: string;
+  readonly tryIt: string;
 }

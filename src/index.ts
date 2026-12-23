@@ -16,6 +16,7 @@
  */
 export type {
   AlternateLink,
+  Demo,
   FamilySection,
   HeaderLabels,
   HeaderTheme,
@@ -44,6 +45,8 @@ export {
   renderHeaderContent,
   renderMark,
 } from "./markup.ts";
+
+export { DEMOS_URL, demoEditorUrl, findDemo } from "./demos.ts";
 
 export { FAMILY_MENU, resolveSection } from "./sections.ts";
 export type { FamilyMenuItem } from "./sections.ts";

@@ -82,6 +82,22 @@ document.addEventListener("turbowarp-plus:language", (event) => {
 The header marks whichever language the page declares in `<html lang>`, and
 updates itself when the button is pressed.
 
+### Try it in the editor
+
+A package whose demo is on the [dashboard](https://kubohiroya.github.io/turbowarp-plus-packages/dashboard.html) gets a **Try it in the editor** button beside its GitHub link. The header reads the index's `demos-v1.json` for it, so the sites need no change. To choose another project, set `demo` to its HTTPS address; `demo="none"` leaves the button out.
+
+### Only the family's row
+
+`family-only` leaves out the row with the repository's name and links, for a site whose pages have their own breadcrumb. Content written inside the element is what a reader without JavaScript sees.
+
+```html
+<turbowarp-plus-header family-only>
+  <a href="https://kubohiroya.github.io/turbowarp-plus-packages/"
+    >TurboWarp Plus</a
+  >
+</turbowarp-plus-header>
+```
+
 ## Why a custom element
 
 These sites were each written with their own stylesheet and no knowledge of
