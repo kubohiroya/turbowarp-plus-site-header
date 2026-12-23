@@ -2,7 +2,8 @@ import type { FamilySection, SiteContext, SiteLanguage } from "./types.ts";
 
 export const DEFAULT_INDEX_URL =
   "https://kubohiroya.github.io/turbowarp-plus-packages/";
-const EDITOR_URL = "https://kubohiroya.github.io/turbowarp-plus-editor/";
+const EDITOR_URL =
+  "https://kubohiroya.github.io/turbowarp-plus-editor/editor.html";
 const KAMISHIBAI_URL = "https://kubohiroya.github.io/turbowarp-kamishibai-app/";
 
 const INDEX_REPO = "turbowarp-plus-packages";

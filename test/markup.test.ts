@@ -146,6 +146,7 @@ test("every page carries the family menu, in the page's language", () => {
 test("the menu marks the part of the family a package belongs to", () => {
   for (const [path, label] of [
     ["turbowarp-plus-editor/features/", "Create"],
+    ["turbowarp-plus-editor/", "Create"],
     ["turbowarp-plus-guides-git/", "Learn"],
     ["turbowarp-kamishibai-docs/", "Kamishibai"],
     ["turbowarp-zxing/", "Extensions"],
@@ -164,7 +165,7 @@ test("the menu marks the part of the family a package belongs to", () => {
 
 test("a menu item's own page is marked as the page itself", () => {
   for (const [path, label] of [
-    ["turbowarp-plus-editor/?lang=en", "Create"],
+    ["turbowarp-plus-editor/editor.html?lang=en", "Create"],
     ["turbowarp-plus-packages/courses.html", "Learn"],
     ["turbowarp-plus-packages/dashboard.html#package-list", "Develop"],
   ] as const) {
@@ -193,7 +194,7 @@ test("the family menu opens the five primary destinations directly", () => {
   assert.deepEqual(
     FAMILY_MENU.map(({ href }) => href),
     [
-      `${PAGES}/turbowarp-plus-editor/`,
+      `${PAGES}/turbowarp-plus-editor/editor.html`,
       `${PAGES}/turbowarp-plus-packages/courses.html`,
       `${PAGES}/turbowarp-kamishibai-app/`,
       `${PAGES}/turbowarp-plus-packages/dashboard.html#group-heading-extensions`,
