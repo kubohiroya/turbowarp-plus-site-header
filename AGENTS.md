@@ -8,11 +8,14 @@ The header says which family a page belongs to and gives the way back to the
 index. That is worth having on a package's documentation. It is not worth
 having everywhere.
 
-**A `turbowarp-*-app` repository does not get it.** Those repositories are part
+**Other app repositories do not get the automatic header.** Those repositories are part
 of the TurboWarp Plus family, but an application's GitHub Pages site stands on
 its own and does not need a header linking back to turbowarp-plus. Adding one
 there was declined in
 [turbowarp-kamishibai-app#1049](https://github.com/kubohiroya/turbowarp-kamishibai-app/pull/1049).
+
+The Kamishibai app, docs and samples documentation pages build a single static
+two-level header using the `/kamishibai` export. Standalone players remain independent.
 
 **A fork of someone else's project does not get it** — `scratch-gui` and any
 site that serves the TurboWarp editor itself. The whole point of this family's

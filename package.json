@@ -1,6 +1,6 @@
 {
   "name": "@kubohiroya/turbowarp-plus-site-header",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "private": false,
   "type": "module",
   "description": "A shared header for the documentation sites of the TurboWarp Plus packages.",
@@ -22,7 +22,13 @@
       "import": "./dist/auto.js"
     },
     "./header.css": "./dist/header.css",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./kamishibai": {
+      "types": "./dist/kamishibai/index.d.ts",
+      "import": "./dist/kamishibai/index.js"
+    },
+    "./kamishibai/navigation-contract.json": "./dist/kamishibai/navigation-contract.json",
+    "./kamishibai/site-shell.css": "./dist/kamishibai/site-shell.css"
   },
   "files": [
     "dist/",

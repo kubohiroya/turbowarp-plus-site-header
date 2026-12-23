@@ -144,3 +144,5 @@ is visible rather than assumed.
 ## License
 
 MPL-2.0. See [LICENSE](LICENSE).
+
+The `/kamishibai` entry builds the family menu and the Kamishibai menu in one static header. Use `renderSiteHeader({ site, pathname, assetBase })` for new pages or `replaceSiteHeader(html, options)` for existing headers. Copy `SITE_SHELL_CSS_URL` into the output. Standalone players do not load this header.
