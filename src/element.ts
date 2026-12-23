@@ -1,4 +1,5 @@
 import { HEADER_CSS, renderHeaderContent } from "./markup.ts";
+import { asDemo, findDemo, loadDemos } from "./demos.ts";
 import { resolveSite } from "./resolve.ts";
 import { isFamilySection } from "./sections.ts";
 import { LANGUAGE_EVENT } from "./types.ts";
@@ -7,6 +8,7 @@ import type {
   HeaderTheme,
   LanguageSwitch,
   ResolveSiteOptions,
+  SiteContext,
 } from "./types.ts";
 
 export const TAG_NAME = "turbowarp-plus-header";
@@ -82,10 +84,13 @@ export class TurboWarpPlusHeader extends HTMLElement {
     "guess-alternate",
     "lang-switch",
     "section",
+    "demo",
+    "family-only",
   ];
 
   private media: MediaQueryList | null = null;
   private bound = false;
+  private demos: unknown = null;
   private readonly onSchemeChange = (): void => this.render();
 
   /**
@@ -155,6 +160,8 @@ export class TurboWarpPlusHeader extends HTMLElement {
     const section = this.getAttribute("section");
     if (section === "none") options.section = null;
     else if (isFamilySection(section)) options.section = section;
+    const demo = asDemo(this.getAttribute("demo"));
+    if (demo) options.demo = demo;
     if (this.hasAttribute("guess-alternate")) options.guessAlternate = true;
     return options;
   }
@@ -186,11 +193,34 @@ export class TurboWarpPlusHeader extends HTMLElement {
     return "auto";
   }
 
+  /**
+   * Adds the demo the index lists for this package.
+   *
+   * The header is drawn without waiting for the list, and again when it
+   * arrives. Applications, courses and the index have their own ways in.
+   */
+  private withDemo(site: SiteContext, familyOnly: boolean): SiteContext {
+    if (site.demo || familyOnly || this.getAttribute("demo") === "none") {
+      return site;
+    }
+    if (site.section !== "extensions" && site.section !== "develop") {
+      return site;
+    }
+    if (this.demos) return { ...site, demo: findDemo(this.demos, site.repo) };
+    void loadDemos().then((demos) => {
+      if (!demos || this.demos) return;
+      this.demos = demos;
+      if (this.isConnected) this.render();
+    });
+    return site;
+  }
+
   render(): void {
     const shadow = this.shadowRoot ?? this.attachShadow({ mode: "open" });
     const href =
       this.ownerDocument.location?.href ?? "https://example.invalid/";
-    const site = resolveSite(href, this.options());
+    const familyOnly = this.hasAttribute("family-only");
+    const site = this.withDemo(resolveSite(href, this.options()), familyOnly);
 
     const sticky = this.hasAttribute("sticky")
       ? ":host{position:sticky;top:0;z-index:2147483000}"
@@ -201,7 +231,11 @@ export class TurboWarpPlusHeader extends HTMLElement {
 
     shadow.innerHTML =
       `<style>${HEADER_CSS}${sticky}</style>` +
-      renderHeaderContent(site, { theme: this.detectTheme(), langSwitch });
+      renderHeaderContent(site, {
+        theme: this.detectTheme(),
+        langSwitch,
+        familyOnly,
+      });
 
     if (!this.bound) {
       shadow.addEventListener("click", this.onClick);

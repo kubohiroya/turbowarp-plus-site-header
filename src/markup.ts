@@ -1,3 +1,4 @@
+import { demoEditorUrl } from "./demos.ts";
 import { FAMILY_MENU, isCurrentPage } from "./sections.ts";
 import type {
   HeaderLabels,
@@ -21,6 +22,7 @@ const LABELS: Readonly<Record<SiteLanguage, HeaderLabels>> = {
     language: "Language",
     menu: "TurboWarp Plus menu",
     packageLinks: "This package",
+    tryIt: "Try it in the editor",
   },
   ja: {
     brand: "TurboWarp Plus",
@@ -31,6 +33,7 @@ const LABELS: Readonly<Record<SiteLanguage, HeaderLabels>> = {
     language: "言語",
     menu: "TurboWarp Plus のメニュー",
     packageLinks: "このパッケージ",
+    tryIt: "エディターで試す",
   },
 };
 
@@ -195,6 +198,8 @@ export const HEADER_CSS = `
 .twp-header__links {
   margin-left: auto;
   display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: center;
   gap: 6px;
 }
@@ -220,6 +225,18 @@ export const HEADER_CSS = `
 .twp-header__link:focus-visible {
   outline: 2px solid var(--twp-mid);
   outline-offset: 1px;
+}
+
+.twp-header__try,
+.twp-header__try:hover,
+.twp-header__try:focus-visible {
+  background: var(--twp-mid);
+  color: #fff;
+  font-weight: 650;
+}
+
+.twp-header__try:hover {
+  text-decoration: underline;
 }
 
 .twp-header__langs {
@@ -302,6 +319,8 @@ const GITHUB_ICON = `<svg class="twp-header__icon" viewBox="0 0 24 24" aria-hidd
 
 const NPM_ICON = `<svg class="twp-header__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.76 6.4h20.48v11.2H12v1.87H6.4V17.6H1.76V6.4Zm1.87 9.33h2.8V8.27h1.86v7.46h1.87V8.27h1.87v9.33H3.63v-1.87Zm9.33-7.46v9.33h3.73V15.7h1.87V8.27h-5.6Zm1.87 1.86h1.86v3.74h-1.86V10.13Z"/></svg>`;
 
+const PLAY_ICON = `<svg class="twp-header__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>`;
+
 const LANG_ICON = `<svg class="twp-header__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.93 6h-2.95a15.6 15.6 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.93 8ZM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96ZM4.26 14a7.9 7.9 0 0 1 0-4h3.38a16.6 16.6 0 0 0 0 4H4.26Zm.81 2h2.95c.32 1.25.78 2.45 1.38 3.56A8.03 8.03 0 0 1 5.07 16Zm2.95-8H5.07a8.03 8.03 0 0 1 4.33-3.56A15.6 15.6 0 0 0 8.02 8ZM12 19.96A13.6 13.6 0 0 1 10.09 16h3.82A13.6 13.6 0 0 1 12 19.96ZM14.34 14H9.66a14.8 14.8 0 0 1 0-4h4.68a14.8 14.8 0 0 1 0 4Zm.26 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56ZM16.36 14a16.6 16.6 0 0 0 0-4h3.38a7.9 7.9 0 0 1 0 4h-3.38Z"/></svg>`;
 
 /** The brand mark, with gradient ids scoped by `idPrefix`. */
@@ -340,7 +359,12 @@ export function renderHeaderContent(
   site: SiteContext,
   options: RenderHeaderOptions = {},
 ): string {
-  const { idPrefix = "twp", theme = "auto", langSwitch = "link" } = options;
+  const {
+    idPrefix = "twp",
+    theme = "auto",
+    langSwitch = "link",
+    familyOnly = false,
+  } = options;
   const labels = labelsFor(site.lang);
 
   const menu = FAMILY_MENU.map(({ section, label, href }) => {
@@ -353,6 +377,11 @@ export function renderHeaderContent(
   }).join("");
 
   const links: string[] = [];
+  if (site.demo) {
+    links.push(
+      `<a class="twp-header__link twp-header__try" href="${escapeHtml(demoEditorUrl(site.demo, site.lang))}"${site.demo.title ? ` title="${escapeHtml(site.demo.title)}"` : ""}>${PLAY_ICON}<span>${escapeHtml(labels.tryIt)}</span></a>`,
+    );
+  }
   if (site.repoUrl) {
     links.push(
       `<a class="twp-header__link" href="${escapeHtml(site.repoUrl)}" rel="noopener">${GITHUB_ICON}<span>${escapeHtml(labels.repository)}</span></a>`,
@@ -378,7 +407,7 @@ export function renderHeaderContent(
   }
 
   const packageRow =
-    site.repo || links.length > 0
+    !familyOnly && (site.repo || links.length > 0)
       ? `<div class="twp-header__package">
     ${site.repo ? `<span class="twp-header__site">${escapeHtml(site.repo)}</span>` : ""}
     <nav class="twp-header__links" aria-label="${escapeHtml(labels.packageLinks)}">${links.join("")}</nav>

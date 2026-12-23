@@ -149,6 +149,7 @@ export function resolveSite(
       options.section === undefined
         ? resolveSection(url, repo)
         : options.section,
+    demo: options.demo ?? null,
     atIndex: sameDocument(url, indexUrl),
   };
 }

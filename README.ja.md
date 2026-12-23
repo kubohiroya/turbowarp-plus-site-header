@@ -78,6 +78,22 @@ document.addEventListener("turbowarp-plus:language", (event) => {
 
 ヘッダは `<html lang>` が示す言語を選択状態にし、ボタンが押されれば自身の表示も切り替えます。
 
+### エディターで試す
+
+[ダッシュボード](https://kubohiroya.github.io/turbowarp-plus-packages/dashboard.html)にデモが載っているパッケージには、GitHub へのリンクの横に「**エディターで試す**」ボタンが付きます。ヘッダが一覧サイトの `demos-v1.json` を読むので、各サイトの変更は不要です。別の作品を開かせたいときは `demo` にその HTTPS の URL を、ボタンを出さないときは `demo="none"` を指定します。
+
+### ファミリーの行だけを出す
+
+`family-only` を付けると、リポジトリ名とリンクの行を省きます。ページ側にパンくずがあるサイト向けです。要素の中に書いた内容は、JavaScript が動かない環境で表示されます。
+
+```html
+<turbowarp-plus-header family-only>
+  <a href="https://kubohiroya.github.io/turbowarp-plus-packages/"
+    >TurboWarp Plus</a
+  >
+</turbowarp-plus-header>
+```
+
 ## なぜカスタム要素なのか
 
 各サイトは、このヘッダの存在を知らないまま独自のCSSで書かれています。`svg` をすべて120pxにするサイトもあれば、リンクをすべてオレンジの極太にするサイトもあります。ページに直接貼った要素はそれらの影響を受けますし、変更のたびに全サイトへ貼り直す必要があります。Shadow DOM であれば互いに干渉せず、ここを直せば全サイトに同時に届きます。
