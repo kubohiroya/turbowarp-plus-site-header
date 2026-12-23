@@ -136,6 +136,19 @@ export const HEADER_CSS = `
   background: var(--twp-sub);
 }
 
+/* The disclosure controls the adjacent navigation. Keeping one set of links
+   lets the desktop menu stay available whatever the mobile disclosure state. */
+.twp-header__disclosure {
+  display: none;
+}
+
+.twp-header__disclosure summary {
+  padding: 12px 6px;
+  min-height: 44px;
+  cursor: pointer;
+  font-weight: 650;
+}
+
 .twp-header__menu {
   display: flex;
   flex: 1 1 auto;
@@ -162,6 +175,7 @@ export const HEADER_CSS = `
   font-weight: 650;
 }
 
+.twp-header__disclosure summary:focus-visible,
 .twp-header__brand:focus-visible,
 .twp-header__item:focus-visible {
   outline: 2px solid var(--twp-current);
@@ -274,9 +288,7 @@ export const HEADER_CSS = `
   flex: none;
 }
 
-/* The five items are short enough for one line of a phone, so they move to a
-   line of their own instead of behind a button. This asks for the header's own
-   width: many of these pages put it inside a padded or narrow body. */
+/* Measure the header itself, including when embedded in a narrow column. */
 @container (max-width: 760px) {
   .twp-header__brand {
     flex: 1 1 auto;
@@ -286,6 +298,15 @@ export const HEADER_CSS = `
     flex: 1 0 100%;
     flex-wrap: wrap;
     margin: 0 -10px;
+  }
+}
+
+@container (max-width: 640px) {
+  .twp-header__disclosure {
+    display: block;
+  }
+  .twp-header__disclosure:not([open]) + .twp-header__menu {
+    display: none;
   }
 }
 
@@ -423,7 +444,8 @@ export function renderHeaderContent(
     ${renderMark(idPrefix)}
     <span class="twp-header__brand-name">${escapeHtml(labels.brand)}</span>
   </a>
-  <nav class="twp-header__menu" lang="${site.lang}" aria-label="${escapeHtml(labels.menu)}">${menu}</nav>
+  <details class="twp-header__disclosure"><summary aria-controls="${escapeHtml(idPrefix)}-menu">${site.lang === "ja" ? "全体メニュー" : "Main menu"}</summary></details>
+  <nav class="twp-header__menu" id="${escapeHtml(idPrefix)}-menu" lang="${site.lang}" aria-label="${escapeHtml(labels.menu)}">${menu}</nav>
   ${language}
   </div>
   ${packageRow}

@@ -238,6 +238,13 @@ export class TurboWarpPlusHeader extends HTMLElement {
     const langSwitch: LanguageSwitch =
       this.getAttribute("lang-switch") === "buttons" ? "buttons" : "link";
 
+    const wasOpen = shadow.querySelector("details")?.open;
+    const focused = shadow.activeElement;
+    const menuFocus = focused?.matches(".twp-header__disclosure summary")
+      ? ".twp-header__disclosure summary"
+      : focused?.matches(".twp-header__item")
+        ? `.twp-header__item[href="${CSS.escape(focused.getAttribute("href")!)}"]`
+        : null;
     shadow.innerHTML =
       `<style>${HEADER_CSS}${sticky}</style>` +
       renderHeaderContent(site, {
@@ -245,6 +252,12 @@ export class TurboWarpPlusHeader extends HTMLElement {
         langSwitch,
         familyOnly,
       });
+
+    if (wasOpen) shadow.querySelector("details")!.open = true;
+    if (menuFocus)
+      shadow
+        .querySelector<HTMLElement>(menuFocus)
+        ?.focus({ preventScroll: true });
 
     if (!this.bound) {
       shadow.addEventListener("click", this.onClick);

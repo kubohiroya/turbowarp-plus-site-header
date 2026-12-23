@@ -65,17 +65,18 @@
     <main>
       <h1>紙芝居ページで共通ヘッダーを比べる</h1>
       <p>
-        全体の「紙芝居」と、紙芝居内の「ワークショップ」が現在地です。比較案では、狭い画面で全体メニューを開閉できます。
+        全体の「紙芝居」と、紙芝居内の「ワークショップ」が現在地です。採用版では、幅640px以下で全体メニューを開閉できます。紙芝居内メニューはどちらの状態でも使えます。
       </p>
       <form>
         <fieldset>
           <legend>表示案</legend>
           <label
-            ><input type="radio" name="design" value="current" checked />
-            現行</label
+            ><input type="radio" name="design" value="current" />
+            旧版（常時展開）</label
           >
           <label
-            ><input type="radio" name="design" value="proposed" /> 比較案</label
+            ><input type="radio" name="design" value="proposed" checked />
+            採用版</label
           >
         </fieldset>
         <fieldset>
@@ -130,22 +131,12 @@
             link.target = "_blank";
             link.rel = "noopener";
           }
-          if (fields.get("design") === "proposed") {
-            const menu = template.content.querySelector(".twp-header__menu");
-            const details = document.createElement("details");
-            const summary = document.createElement("summary");
-            summary.textContent = "全体メニュー";
-            const mobileMenu = menu.cloneNode(true);
-            details.append(summary, mobileMenu);
-            menu.after(details);
+          if (fields.get("design") === "current") {
+            template.content.querySelector(".twp-header__disclosure").remove();
           }
           frame.srcdoc = `<!doctype html><html lang="ja"><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="${stylesheet.href}"><style>
           body{margin:0;font:16px/1.6 system-ui,sans-serif;color:#3f302b;background:#fffdf8}
           main{max-width:60rem;margin:auto;padding:24px} h1{font-size:1.65rem;margin:0 0 .5em}
-          .twp-header__family details{display:none}
-          @media(max-width:640px){.twp-header__family:has(details)>.twp-header__menu{display:none}
-          .twp-header__family details{display:block;margin-left:auto}.twp-header__family details[open]{flex-basis:100%}
-          summary{cursor:pointer;padding:10px 6px;min-height:44px} details .twp-header__menu{margin:0;flex-wrap:wrap}}
           </style></head><body>${template.innerHTML}<main id="main-content" tabindex="-1"><h1>ワークショップ</h1><p>開催日と対応するDSL系列から、体験会の資料を探せます。</p></main></body></html>`;
         }
         form.addEventListener("change", render);

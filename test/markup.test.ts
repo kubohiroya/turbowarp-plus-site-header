@@ -202,3 +202,21 @@ test("the family menu opens the five primary destinations directly", () => {
     ],
   );
 });
+
+test("the closed disclosure controls the one family menu in either language", () => {
+  for (const [lang, label] of [
+    ["en", "Main menu"],
+    ["ja", "全体メニュー"],
+  ] as const) {
+    const html = renderHeaderContent(resolveSite(PAGES, { lang }), {
+      idPrefix: "sample",
+    });
+    assert.ok(
+      html.includes(
+        `<details class="twp-header__disclosure"><summary aria-controls="sample-menu">${label}</summary></details>`,
+      ),
+    );
+    assert.match(html, /<nav class="twp-header__menu" id="sample-menu"/u);
+    assert.equal(html.match(/class="twp-header__item"/gu)?.length, 5);
+  }
+});

@@ -1,6 +1,6 @@
 {
   "name": "@kubohiroya/turbowarp-plus-site-header",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "private": false,
   "type": "module",
   "description": "A shared header for the documentation sites of the TurboWarp Plus packages.",
@@ -68,6 +68,7 @@
     "esbuild": "0.28.2",
     "eslint": "^10.9.1",
     "globals": "17.14.0",
+    "playwright-core": "1.61.1",
     "prettier": "^3.9.6",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.69.0"
