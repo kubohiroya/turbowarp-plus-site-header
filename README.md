@@ -4,7 +4,7 @@
 <img src=".github/readme/figure.en.png" alt="The TurboWarp Plus family bar, with the package name, GitHub and npm links, and the language switch" width="780">
 <!-- /readme-figure -->
 
-A shared header for the documentation sites of the TurboWarp Plus packages: one bar that says which family a page belongs to and gives the way back to the index, the repository, and the other language.
+A shared header for the documentation sites of the TurboWarp Plus packages: a bar that carries the family's menu, says which package a page belongs to, and gives the way to the entry page, the repository, and the other language.
 
 [English](README.md) | [日本語](README.ja.md)
 
@@ -30,11 +30,16 @@ and the script will leave it alone:
 <turbowarp-plus-header sticky></turbowarp-plus-header>
 ```
 
+### The family menu
+
+The top row is the same on every site: **Create** (the editor), **Learn** (the courses), **Kamishibai**, **Extensions** and **Develop** (the package dashboard). The item the page belongs to is marked as current. Below it is the page's own row, with the repository's name and its GitHub and npm links. When the header is narrow, the menu takes a line of its own.
+
 ### What it works out on its own
 
 |                    | from                                                                                       |
 | ------------------ | ------------------------------------------------------------------------------------------ |
 | Which package      | the first path segment of `<owner>.github.io/<repo>/`                                      |
+| Current menu item  | the repository's name, such as `turbowarp-plus-guides-*` for Learn                         |
 | Repository link    | `github.com/<owner>/<repo>`                                                                |
 | npm link           | `@<scope>/<repo>`                                                                          |
 | Language           | `<html lang>`, falling back to a `/ja/` path segment                                       |
@@ -47,15 +52,16 @@ Nothing is listed anywhere, so adding a package needs no change here.
 
 Every one is optional; each overrides one of the guesses above.
 
-| attribute        | effect                                                                        |
-| ---------------- | ----------------------------------------------------------------------------- |
-| `repo`           | the repository, when the URL cannot say — a custom domain, or a local preview |
-| `npm`            | the package name, or `none` for a site that is not published                  |
-| `owner`, `scope` | for a different account or npm scope                                          |
-| `index`          | where the brand links to                                                      |
-| `site-lang`      | `en` or `ja`, overriding every other signal                                   |
-| `theme`          | `light`, `dark`, or `auto` to follow the reader's system setting              |
-| `sticky`         | keep it at the top while the page scrolls                                     |
+| attribute        | effect                                                                                     |
+| ---------------- | ------------------------------------------------------------------------------------------ |
+| `repo`           | the repository, when the URL cannot say — a custom domain, or a local preview              |
+| `npm`            | the package name, or `none` for a site that is not published                               |
+| `owner`, `scope` | for a different account or npm scope                                                       |
+| `index`          | where the brand links to                                                                   |
+| `section`        | `create`, `learn`, `kamishibai`, `extensions`, `develop`, or `none`: the current menu item |
+| `site-lang`      | `en` or `ja`, overriding every other signal                                                |
+| `theme`          | `light`, `dark`, or `auto` to follow the reader's system setting                           |
+| `sticky`         | keep it at the top while the page scrolls                                                  |
 
 ### A page that switches language in place
 

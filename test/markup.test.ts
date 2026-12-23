@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 
 import { escapeHtml, renderHeaderContent } from "../src/markup.ts";
 import { resolveSite } from "../src/resolve.ts";
+import { FAMILY_MENU } from "../src/sections.ts";
 
 const PAGES = "https://kubohiroya.github.io";
 
@@ -93,7 +94,7 @@ test("on the index itself the brand says so", () => {
   const elsewhere = renderHeaderContent(
     resolveSite(`${PAGES}/turbowarp-zxing/`),
   );
-  assert.doesNotMatch(elsewhere, /aria-current/u);
+  assert.doesNotMatch(elsewhere, /aria-current="page"/u);
 });
 
 test("the buttons mode draws both languages and marks the current one", () => {
@@ -116,4 +117,70 @@ test("the buttons mode replaces the link, rather than adding to it", () => {
     { langSwitch: "buttons" },
   );
   assert.doesNotMatch(html, /hreflang=/u);
+});
+
+/** The label of each menu item marked as current, with how it is marked. */
+const current = (html: string): string[][] =>
+  [
+    ...html.matchAll(
+      /twp-header__item" href="[^"]*" aria-current="(\w+)">([^<]+)</gu,
+    ),
+  ].map(([, kind, label]) => [label ?? "", kind ?? ""]);
+
+test("every page carries the family menu, in the page's language", () => {
+  const labels = (html: string) =>
+    [...html.matchAll(/twp-header__item"[^>]*>([^<]+)</gu)].map(
+      ([, label]) => label,
+    );
+  const page = `${PAGES}/turbowarp-zxing/`;
+  assert.deepEqual(
+    labels(renderHeaderContent(resolveSite(page, { lang: "ja" }))),
+    ["つくる", "まなぶ", "紙芝居", "拡張", "開発"],
+  );
+  assert.deepEqual(
+    labels(renderHeaderContent(resolveSite(page, { lang: "en" }))),
+    ["Create", "Learn", "Kamishibai", "Extensions", "Develop"],
+  );
+});
+
+test("the menu marks the part of the family a package belongs to", () => {
+  for (const [path, label] of [
+    ["turbowarp-plus-editor/features/", "Create"],
+    ["turbowarp-plus-guides-git/", "Learn"],
+    ["turbowarp-kamishibai-docs/", "Kamishibai"],
+    ["turbowarp-zxing/", "Extensions"],
+    ["turbowarp-extension-template/", "Develop"],
+    ["turbowarp-plus-editor-git/", "Develop"],
+    ["sb3-toolchain/", "Develop"],
+  ] as const) {
+    const html = renderHeaderContent(resolveSite(`${PAGES}/${path}`));
+    assert.deepEqual(current(html), [[label, "true"]], path);
+  }
+});
+
+test("a menu item's own page is marked as the page itself", () => {
+  for (const [path, label] of [
+    ["turbowarp-plus-editor/?lang=en", "Create"],
+    ["turbowarp-plus-packages/courses.html", "Learn"],
+    ["turbowarp-plus-packages/dashboard.html#package-list", "Develop"],
+  ] as const) {
+    const html = renderHeaderContent(resolveSite(`${PAGES}/${path}`));
+    assert.deepEqual(current(html), [[label, "page"]], path);
+  }
+  const entry = resolveSite(`${PAGES}/turbowarp-plus-packages/`);
+  assert.deepEqual(current(renderHeaderContent(entry)), []);
+});
+
+test("a page can name its section, or none", () => {
+  const page = `${PAGES}/turbowarp-scene-graph/`;
+  const named = resolveSite(page, { section: "develop" });
+  assert.deepEqual(current(renderHeaderContent(named)), [["Develop", "true"]]);
+  const none = resolveSite(page, { section: null });
+  assert.deepEqual(current(renderHeaderContent(none)), []);
+});
+
+test("the menu leads only to the family's own pages", () => {
+  for (const { href } of FAMILY_MENU) {
+    assert.ok(href.startsWith(`${PAGES}/turbowarp-`), href);
+  }
 });

@@ -1,5 +1,9 @@
 export type SiteLanguage = "en" | "ja";
 
+/** The parts of the family the menu leads to. */
+export type FamilySection =
+  "create" | "learn" | "kamishibai" | "extensions" | "develop";
+
 export interface AlternateLink {
   /** The `hreflang` value as written in the document. */
   readonly hreflang: string;
@@ -38,6 +42,11 @@ export interface ResolveSiteOptions {
    * language without a `/ja/` directory at all.
    */
   readonly documentLang?: string | null;
+  /**
+   * The menu item to mark as current. Left out, it is worked out from the
+   * repository's name; `null` marks none.
+   */
+  readonly section?: FamilySection | null;
 }
 
 export interface SiteContext {
@@ -51,6 +60,10 @@ export interface SiteContext {
   readonly alternateUrl: string | null;
   readonly alternateLang: SiteLanguage | null;
   readonly indexUrl: string;
+  /** The address of this page, without its query and hash. */
+  readonly pageUrl: string;
+  /** The part of the family this page belongs to, for the menu. */
+  readonly section: FamilySection | null;
   /** True when this page is the index the brand links to. */
   readonly atIndex: boolean;
 }
@@ -85,4 +98,6 @@ export interface HeaderLabels {
   readonly npm: string;
   readonly switchTo: string;
   readonly language: string;
+  readonly menu: string;
+  readonly packageLinks: string;
 }

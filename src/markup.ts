@@ -1,3 +1,4 @@
+import { FAMILY_MENU, isCurrentPage } from "./sections.ts";
 import type {
   HeaderLabels,
   RenderHeaderOptions,
@@ -13,19 +14,23 @@ const MARK_PLUS = "M128 100v80M88 140h80";
 const LABELS: Readonly<Record<SiteLanguage, HeaderLabels>> = {
   en: {
     brand: "TurboWarp Plus",
-    indexTitle: "All TurboWarp Plus packages",
+    indexTitle: "TurboWarp Plus home",
     repository: "GitHub",
     npm: "npm",
     switchTo: "日本語",
     language: "Language",
+    menu: "TurboWarp Plus menu",
+    packageLinks: "This package",
   },
   ja: {
     brand: "TurboWarp Plus",
-    indexTitle: "TurboWarp Plus のパッケージ一覧",
+    indexTitle: "TurboWarp Plus の入口ページ",
     repository: "GitHub",
     npm: "npm",
     switchTo: "English",
     language: "言語",
+    menu: "TurboWarp Plus のメニュー",
+    packageLinks: "このパッケージ",
   },
 };
 
@@ -70,15 +75,14 @@ export const HEADER_CSS = `
   --twp-to: #11a3d8;
   --twp-bg: #ffffff;
   --twp-fg: #1a1d26;
-  --twp-muted: #68718a;
+  --twp-muted: #5b647c;
   --twp-line: #e2e6f0;
 
+  --twp-sub: #f4f6fb;
+  --twp-current: #2f47cf;
+
+  container-type: inline-size;
   box-sizing: border-box;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 14px;
-  padding: 10px 16px;
   border-bottom: 1px solid var(--twp-line);
   background: var(--twp-bg);
   color: var(--twp-fg);
@@ -91,6 +95,8 @@ export const HEADER_CSS = `
   --twp-fg: #e7eaf2;
   --twp-muted: #959ec0;
   --twp-line: #272c38;
+  --twp-sub: #1b1e28;
+  --twp-current: #9dacff;
 }
 
 /* Only when nobody told us which way the page goes. */
@@ -100,6 +106,8 @@ export const HEADER_CSS = `
     --twp-fg: #e7eaf2;
     --twp-muted: #959ec0;
     --twp-line: #272c38;
+    --twp-sub: #1b1e28;
+    --twp-current: #9dacff;
   }
 }
 
@@ -107,10 +115,61 @@ export const HEADER_CSS = `
   box-sizing: border-box;
 }
 
+/* The family's row: the way home, the menu, and the other language. */
+.twp-header__family,
+.twp-header__package {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 14px;
+  padding: 0 16px;
+}
+
+/* The page's own row: which package this is, and where it comes from. */
+.twp-header__package {
+  min-height: 36px;
+  padding-block: 4px;
+  border-top: 1px solid var(--twp-line);
+  background: var(--twp-sub);
+}
+
+.twp-header__menu {
+  display: flex;
+  flex: 1 1 auto;
+}
+
+.twp-header__item {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 3px 10px 0;
+  border-bottom: 3px solid transparent;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.twp-header__item:hover {
+  border-bottom-color: var(--twp-line);
+}
+
+.twp-header__item[aria-current] {
+  border-bottom-color: var(--twp-current);
+  color: var(--twp-current);
+  font-weight: 650;
+}
+
+.twp-header__brand:focus-visible,
+.twp-header__item:focus-visible {
+  outline: 2px solid var(--twp-current);
+  outline-offset: -2px;
+}
+
 .twp-header__brand {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  min-height: 44px;
   color: inherit;
   text-decoration: none;
   font-weight: 650;
@@ -128,13 +187,8 @@ export const HEADER_CSS = `
   display: block;
 }
 
-.twp-header__sep {
-  color: var(--twp-muted);
-}
-
 .twp-header__site {
   font: 500 13.5px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
-  color: var(--twp-muted);
   overflow-wrap: anywhere;
 }
 
@@ -203,13 +257,43 @@ export const HEADER_CSS = `
   flex: none;
 }
 
-@media (max-width: 480px) {
-  .twp-header__site {
-    width: 100%;
-    order: 3;
+/* The five items are short enough for one line of a phone, so they move to a
+   line of their own instead of behind a button. This asks for the header's own
+   width: many of these pages put it inside a padded or narrow body. */
+@container (max-width: 760px) {
+  .twp-header__brand {
+    flex: 1 1 auto;
   }
-  .twp-header__sep {
-    display: none;
+  .twp-header__menu {
+    order: 1;
+    flex: 1 0 100%;
+    flex-wrap: wrap;
+    margin: 0 -10px;
+  }
+}
+
+@container (max-width: 460px) {
+  .twp-header__menu {
+    justify-content: space-between;
+    margin: 0 -6px;
+  }
+  .twp-header__item {
+    padding-inline: 6px;
+  }
+  .twp-header__menu:lang(en) {
+    font-size: 13px;
+  }
+}
+
+@container (max-width: 360px) {
+  .twp-header__menu {
+    margin: 0 -10px;
+  }
+  .twp-header__item {
+    padding-inline: 3px;
+  }
+  .twp-header__menu:lang(en) {
+    font-size: 12px;
   }
 }
 `.trim();
@@ -248,8 +332,9 @@ export function renderMark(idPrefix = "twp"): string {
 }
 
 /**
- * The header's contents: brand, which package this is, and the three ways out
- * of the page — the index, the repository, and the other language.
+ * The header's contents, in two rows: the family's — brand, menu and the other
+ * language — and the page's own — which package this is, its repository and
+ * its npm page.
  */
 export function renderHeaderContent(
   site: SiteContext,
@@ -257,6 +342,15 @@ export function renderHeaderContent(
 ): string {
   const { idPrefix = "twp", theme = "auto", langSwitch = "link" } = options;
   const labels = labelsFor(site.lang);
+
+  const menu = FAMILY_MENU.map(({ section, label, href }) => {
+    // "page" is for the page itself; a package's own page is only within one.
+    const current =
+      section === site.section
+        ? ` aria-current="${isCurrentPage(site, href) ? "page" : "true"}"`
+        : "";
+    return `<a class="twp-header__item" href="${escapeHtml(href)}"${current}>${escapeHtml(label[site.lang])}</a>`;
+  }).join("");
 
   const links: string[] = [];
   if (site.repoUrl) {
@@ -269,35 +363,40 @@ export function renderHeaderContent(
       `<a class="twp-header__link" href="${escapeHtml(site.npmUrl)}" rel="noopener">${NPM_ICON}<span>${escapeHtml(labels.npm)}</span></a>`,
     );
   }
+  let language = "";
   if (langSwitch === "buttons") {
     // The page switches language in place; the header only says which it is.
-    links.push(
+    language =
       `<div class="twp-header__langs" role="group" aria-label="${escapeHtml(labels.language)}">` +
-        LANGUAGES.map(
-          ({ code, name }) =>
-            `<button type="button" class="twp-header__lang" data-lang="${code}" lang="${code}" aria-pressed="${String(code === site.lang)}">${escapeHtml(name)}</button>`,
-        ).join("") +
-        `</div>`,
-    );
+      LANGUAGES.map(
+        ({ code, name }) =>
+          `<button type="button" class="twp-header__lang" data-lang="${code}" lang="${code}" aria-pressed="${String(code === site.lang)}">${escapeHtml(name)}</button>`,
+      ).join("") +
+      `</div>`;
   } else if (site.alternateUrl && site.alternateLang) {
-    links.push(
-      `<a class="twp-header__link" href="${escapeHtml(site.alternateUrl)}" lang="${site.alternateLang}" hreflang="${site.alternateLang}">${LANG_ICON}<span>${escapeHtml(labels.switchTo)}</span></a>`,
-    );
+    language = `<a class="twp-header__link" href="${escapeHtml(site.alternateUrl)}" lang="${site.alternateLang}" hreflang="${site.alternateLang}">${LANG_ICON}<span>${escapeHtml(labels.switchTo)}</span></a>`;
   }
 
-  const site_ = site.repo
-    ? `<span class="twp-header__sep" aria-hidden="true">/</span><span class="twp-header__site">${escapeHtml(site.repo)}</span>`
-    : "";
+  const packageRow =
+    site.repo || links.length > 0
+      ? `<div class="twp-header__package">
+    ${site.repo ? `<span class="twp-header__site">${escapeHtml(site.repo)}</span>` : ""}
+    <nav class="twp-header__links" aria-label="${escapeHtml(labels.packageLinks)}">${links.join("")}</nav>
+  </div>`
+      : "";
 
   // On the index itself the brand is a link to where the reader already is.
   const current = site.atIndex ? ' aria-current="page"' : "";
 
-  return `<div class="twp-header" data-theme="${escapeHtml(theme)}">
+  return `<div class="twp-header" lang="${site.lang}" data-theme="${escapeHtml(theme)}">
+  <div class="twp-header__family">
   <a class="twp-header__brand" href="${escapeHtml(site.indexUrl)}" title="${escapeHtml(labels.indexTitle)}"${current}>
     ${renderMark(idPrefix)}
     <span class="twp-header__brand-name">${escapeHtml(labels.brand)}</span>
   </a>
-  ${site_}
-  <nav class="twp-header__links" aria-label="${escapeHtml(labels.indexTitle)}">${links.join("")}</nav>
+  <nav class="twp-header__menu" lang="${site.lang}" aria-label="${escapeHtml(labels.menu)}">${menu}</nav>
+  ${language}
+  </div>
+  ${packageRow}
 </div>`;
 }

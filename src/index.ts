@@ -16,6 +16,7 @@
  */
 export type {
   AlternateLink,
+  FamilySection,
   HeaderLabels,
   HeaderTheme,
   LanguageSwitch,
@@ -43,6 +44,9 @@ export {
   renderHeaderContent,
   renderMark,
 } from "./markup.ts";
+
+export { FAMILY_MENU, resolveSection } from "./sections.ts";
+export type { FamilyMenuItem } from "./sections.ts";
 
 export { TAG_NAME, TurboWarpPlusHeader, defineHeader } from "./element.ts";
 
