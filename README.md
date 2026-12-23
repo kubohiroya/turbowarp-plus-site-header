@@ -32,7 +32,7 @@ and the script will leave it alone:
 
 ### The family menu
 
-The top row is the same on every site: **Create** (the editor), **Learn** (the courses), **Kamishibai**, **Extensions** and **Develop** (the package dashboard). The item the page belongs to is marked as current. Below it is the page's own row, with the repository's name and its GitHub and npm links. When the header is narrow, the menu takes a line of its own.
+The top row is the same on every site: **Create** (the editor), **Learn** (the courses), **Kamishibai**, **Extensions** and **Develop** (the package dashboard). The item the page belongs to is marked as current. Below it is the page's own row, with the repository's name and its GitHub and npm links. At a header width of 640 px or less, **Main menu** opens the family links. Press Enter or Space to toggle it, then Tab to move through the links. The Kamishibai navigation stays visible. The static header supports this interaction with JavaScript disabled.
 
 ### What it works out on its own
 

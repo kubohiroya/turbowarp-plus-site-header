@@ -268,6 +268,21 @@ body.site-document > .site-footer {
   }
 }
 
+@media (max-width: 640px) {
+  /* A document may ask the app bar to slide away on scroll or fragment jumps. */
+  .site-header.site-header--hidden {
+    transform: none;
+  }
+
+  .site-nav {
+    flex-wrap: wrap;
+  }
+
+  .site-nav__link {
+    padding-inline: 5px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .site-header {
     transition: none;
