@@ -133,3 +133,5 @@ npm run demo     # http://localhost:4190/
 ## ライセンス
 
 MPL-2.0。[LICENSE](LICENSE) を参照してください。
+
+紙芝居の公開サイトは `/kamishibai` から `renderSiteHeader({ site, pathname, assetBase })` を読み込み、全体メニューと紙芝居内メニューを静的HTMLとして生成します。既存ヘッダーの置換には `replaceSiteHeader(html, options)` を使い、`SITE_SHELL_CSS_URL` のCSSを公開先にコピーします。単体プレイヤーは対象外です。
