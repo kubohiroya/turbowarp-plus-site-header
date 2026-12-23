@@ -38,7 +38,7 @@ export const FAMILY_MENU: readonly FamilyMenuItem[] = [
   {
     section: "extensions",
     label: { en: "Extensions", ja: "拡張" },
-    href: `${DEFAULT_INDEX_URL}#extensions`,
+    href: `${DEFAULT_INDEX_URL}dashboard.html#group-heading-extensions`,
   },
   {
     section: "develop",
@@ -68,6 +68,8 @@ export function resolveSection(
   if (repo === INDEX_REPO) {
     const page = url.pathname.split("/").at(-1) ?? "";
     if (page === "" || page === "index.html") return null; // the entry page
+    if (page === "dashboard.html" && url.hash === "#group-heading-extensions")
+      return "extensions";
     if (page === "courses.html" || page.startsWith("glossary")) return "learn";
     return "develop";
   }
