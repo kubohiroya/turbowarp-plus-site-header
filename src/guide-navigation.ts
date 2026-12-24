@@ -1,12 +1,14 @@
 import { DEFAULT_INDEX_URL } from "./sections.ts";
 
 const COURSE_LIST = `${DEFAULT_INDEX_URL}courses.html`;
-const LEGACY =
-  "https://kubohiroya.github.io/turbowarp-plus-guides-intro/talk-lessons/specialists.html";
+const LEGACY = new Set([
+  "https://kubohiroya.github.io/turbowarp-plus-guides-intro/talk-lessons/specialists.html",
+  "https://kubohiroya.github.io/turbowarp-plus-guides-editor/talk-lessons/specialists.html",
+]);
 
 /**
  * Compatibility for already published guide HTML generated before template
- * 0.5.1. Restrict the migration to our guide sites and the exact retired URL.
+ * 0.5.1. Restrict the migration to our guide sites and the two retired URLs.
  * New builds emit the correct ordinary links; without JavaScript the old URL
  * still redirects. Do not manipulate unrelated navigation or user sites.
  */
@@ -19,7 +21,7 @@ export function migrateLegacyGuideNavigation(doc: Document): void {
     return;
   }
   for (const link of doc.querySelectorAll<HTMLAnchorElement>("a[href]")) {
-    if (link.href !== LEGACY) continue;
+    if (!LEGACY.has(link.href)) continue;
     const trail = link.closest("[data-guide-up]");
     const hasCourseList = trail
       ? [...trail.querySelectorAll<HTMLAnchorElement>("a[href]")].some(

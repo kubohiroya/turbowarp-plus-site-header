@@ -54,7 +54,8 @@ test("migrate already-published guide breadcrumbs once without duplicating the c
 });
 
 test("migrate English text but not unrelated sites", () => {
-  const e = fixture(origin + "/turbowarp-plus-guides-intro/features/", "en");
+  const e = fixture(origin + "/turbowarp-plus-guides-editor/features/", "en");
+  e.standalone.href = legacy.replace("guides-intro", "guides-editor");
   migrateLegacyGuideNavigation(e.doc);
   assert.equal(e.standalone.textContent, "All courses");
   const f = fixture("https://example.com/turbowarp-plus-guides-git/");
