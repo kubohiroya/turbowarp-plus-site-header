@@ -150,10 +150,6 @@ test("the menu marks the part of the family a package belongs to", () => {
     ["turbowarp-plus-guides-git/", "Learn"],
     ["turbowarp-kamishibai-docs/", "Kamishibai"],
     ["turbowarp-zxing/", "Extensions"],
-    [
-      "turbowarp-plus-packages/dashboard.html#group-heading-extensions",
-      "Extensions",
-    ],
     ["turbowarp-extension-template/", "Develop"],
     ["turbowarp-plus-editor-git/", "Develop"],
     ["sb3-toolchain/", "Develop"],
@@ -167,6 +163,7 @@ test("a menu item's own page is marked as the page itself", () => {
   for (const [path, label] of [
     ["turbowarp-plus-editor/editor.html?lang=en", "Create"],
     ["turbowarp-plus-packages/courses.html", "Learn"],
+    ["turbowarp-plus-packages/extensions.html#category-data", "Extensions"],
     ["turbowarp-plus-packages/dashboard.html#package-list", "Develop"],
   ] as const) {
     const html = renderHeaderContent(resolveSite(`${PAGES}/${path}`));
@@ -197,7 +194,7 @@ test("the family menu opens the five primary destinations directly", () => {
       `${PAGES}/turbowarp-plus-editor/editor.html`,
       `${PAGES}/turbowarp-plus-packages/courses.html`,
       `${PAGES}/turbowarp-kamishibai-app/`,
-      `${PAGES}/turbowarp-plus-packages/dashboard.html#group-heading-extensions`,
+      `${PAGES}/turbowarp-plus-packages/extensions.html`,
       `${PAGES}/turbowarp-plus-packages/dashboard.html`,
     ],
   );
