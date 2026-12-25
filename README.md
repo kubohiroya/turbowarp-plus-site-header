@@ -32,7 +32,7 @@ and the script will leave it alone:
 
 ### The family menu
 
-The top row is the same on every site: **Create** (the editor), **Learn** (the courses), **Kamishibai**, **Extensions** and **Develop** (the package dashboard). The item the page belongs to is marked as current. Below it is the page's own row, with the repository's name and its GitHub and npm links. At a header width of 640 px or less, **Main menu** opens the family links. Press Enter or Space to toggle it, then Tab to move through the links. The Kamishibai navigation stays visible. The static header supports this interaction with JavaScript disabled.
+The top row is the same on every site: **Create** (the editor), **Learn** (the courses), **Kamishibai**, **Apps**, **Extensions** and **Develop** (tools and libraries for developers). The item the page belongs to is marked as current. Below it is the page's own row, with the repository's name and its GitHub and npm links. At a header width of 640 px or less, **Main menu** opens the family links. Press Enter or Space to toggle it, then Tab to move through the links. The Kamishibai navigation stays visible. The static header supports this interaction with JavaScript disabled.
 
 ### What it works out on its own
 
@@ -52,16 +52,16 @@ Nothing is listed anywhere, so adding a package needs no change here.
 
 Every one is optional; each overrides one of the guesses above.
 
-| attribute        | effect                                                                                     |
-| ---------------- | ------------------------------------------------------------------------------------------ |
-| `repo`           | the repository, when the URL cannot say — a custom domain, or a local preview              |
-| `npm`            | the package name, or `none` for a site that is not published                               |
-| `owner`, `scope` | for a different account or npm scope                                                       |
-| `index`          | where the brand links to                                                                   |
-| `section`        | `create`, `learn`, `kamishibai`, `extensions`, `develop`, or `none`: the current menu item |
-| `site-lang`      | `en` or `ja`, overriding every other signal                                                |
-| `theme`          | `light`, `dark`, or `auto` to follow the reader's system setting                           |
-| `sticky`         | keep it at the top while the page scrolls                                                  |
+| attribute        | effect                                                                                             |
+| ---------------- | -------------------------------------------------------------------------------------------------- |
+| `repo`           | the repository, when the URL cannot say — a custom domain, or a local preview                      |
+| `npm`            | the package name, or `none` for a site that is not published                                       |
+| `owner`, `scope` | for a different account or npm scope                                                               |
+| `index`          | where the brand links to                                                                           |
+| `section`        | `create`, `learn`, `kamishibai`, `apps`, `extensions`, `develop`, or `none`: the current menu item |
+| `site-lang`      | `en` or `ja`, overriding every other signal                                                        |
+| `theme`          | `light`, `dark`, or `auto` to follow the reader's system setting                                   |
+| `sticky`         | keep it at the top while the page scrolls                                                          |
 
 ### A page that switches language in place
 

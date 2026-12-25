@@ -135,11 +135,11 @@ test("every page carries the family menu, in the page's language", () => {
   const page = `${PAGES}/turbowarp-zxing/`;
   assert.deepEqual(
     labels(renderHeaderContent(resolveSite(page, { lang: "ja" }))),
-    ["つくる", "まなぶ", "紙芝居", "拡張", "開発"],
+    ["つくる", "まなぶ", "紙芝居", "アプリ", "拡張", "開発"],
   );
   assert.deepEqual(
     labels(renderHeaderContent(resolveSite(page, { lang: "en" }))),
-    ["Create", "Learn", "Kamishibai", "Extensions", "Develop"],
+    ["Create", "Learn", "Kamishibai", "Apps", "Extensions", "Develop"],
   );
 });
 
@@ -149,7 +149,10 @@ test("the menu marks the part of the family a package belongs to", () => {
     ["turbowarp-plus-editor/", "Create"],
     ["turbowarp-plus-guides-git/", "Learn"],
     ["turbowarp-kamishibai-docs/", "Kamishibai"],
+    ["turbowarp-photogrammetry-app/", "Apps"],
     ["turbowarp-zxing/", "Extensions"],
+    // The dashboard covers the whole family; it is reached from Develop.
+    ["turbowarp-plus-packages/dashboard.html", "Develop"],
     ["turbowarp-extension-template/", "Develop"],
     ["turbowarp-plus-editor-git/", "Develop"],
     ["sb3-toolchain/", "Develop"],
@@ -164,7 +167,8 @@ test("a menu item's own page is marked as the page itself", () => {
     ["turbowarp-plus-editor/editor.html?lang=en", "Create"],
     ["turbowarp-plus-packages/courses.html", "Learn"],
     ["turbowarp-plus-packages/extensions.html#category-data", "Extensions"],
-    ["turbowarp-plus-packages/dashboard.html#package-list", "Develop"],
+    ["turbowarp-plus-packages/apps.html#category-foundation", "Apps"],
+    ["turbowarp-plus-packages/develop.html", "Develop"],
   ] as const) {
     const html = renderHeaderContent(resolveSite(`${PAGES}/${path}`));
     assert.deepEqual(current(html), [[label, "page"]], path);
@@ -187,15 +191,16 @@ test("the menu leads only to the family's own pages", () => {
   }
 });
 
-test("the family menu opens the five primary destinations directly", () => {
+test("the family menu opens the primary destinations directly", () => {
   assert.deepEqual(
     FAMILY_MENU.map(({ href }) => href),
     [
       `${PAGES}/turbowarp-plus-editor/editor.html`,
       `${PAGES}/turbowarp-plus-packages/courses.html`,
       `${PAGES}/turbowarp-kamishibai-app/`,
+      `${PAGES}/turbowarp-plus-packages/apps.html`,
       `${PAGES}/turbowarp-plus-packages/extensions.html`,
-      `${PAGES}/turbowarp-plus-packages/dashboard.html`,
+      `${PAGES}/turbowarp-plus-packages/develop.html`,
     ],
   );
 });
@@ -214,6 +219,6 @@ test("the closed disclosure controls the one family menu in either language", ()
       ),
     );
     assert.match(html, /<nav class="twp-header__menu" id="sample-menu"/u);
-    assert.equal(html.match(/class="twp-header__item"/gu)?.length, 5);
+    assert.equal(html.match(/class="twp-header__item"/gu)?.length, 6);
   }
 });

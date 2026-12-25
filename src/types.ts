@@ -2,7 +2,7 @@ export type SiteLanguage = "en" | "ja";
 
 /** The parts of the family the menu leads to. */
 export type FamilySection =
-  "create" | "learn" | "kamishibai" | "extensions" | "develop";
+  "create" | "learn" | "kamishibai" | "apps" | "extensions" | "develop";
 
 /** A project that shows what a package does. */
 export interface Demo {

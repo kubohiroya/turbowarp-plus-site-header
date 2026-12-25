@@ -37,6 +37,11 @@ export const FAMILY_MENU: readonly FamilyMenuItem[] = [
     href: KAMISHIBAI_URL,
   },
   {
+    section: "apps",
+    label: { en: "Apps", ja: "アプリ" },
+    href: `${DEFAULT_INDEX_URL}apps.html`,
+  },
+  {
     section: "extensions",
     label: { en: "Extensions", ja: "拡張" },
     href: `${DEFAULT_INDEX_URL}extensions.html`,
@@ -44,7 +49,7 @@ export const FAMILY_MENU: readonly FamilyMenuItem[] = [
   {
     section: "develop",
     label: { en: "Develop", ja: "開発" },
-    href: `${DEFAULT_INDEX_URL}dashboard.html`,
+    href: `${DEFAULT_INDEX_URL}develop.html`,
   },
 ];
 
@@ -69,6 +74,7 @@ export function resolveSection(
   if (repo === INDEX_REPO) {
     const page = url.pathname.split("/").at(-1) ?? "";
     if (page === "" || page === "index.html") return null; // the entry page
+    if (page === "apps.html") return "apps";
     if (page === "extensions.html") return "extensions";
     if (page === "courses.html" || page.startsWith("glossary")) return "learn";
     return "develop";
@@ -78,6 +84,7 @@ export function resolveSection(
   }
   if (repo.startsWith("turbowarp-plus-guides-")) return "learn";
   if (repo.startsWith("turbowarp-kamishibai-")) return "kamishibai";
+  if (/^turbowarp-.+-app$/u.test(repo)) return "apps";
   // Parts of the editor, the shared contracts and templates, and the tools.
   if (/^turbowarp-(?:plus|extension)-/u.test(repo)) return "develop";
   return repo.startsWith("turbowarp-") ? "extensions" : "develop";
