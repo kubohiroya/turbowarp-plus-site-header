@@ -22,8 +22,12 @@ test("every Kamishibai route has one current item per menu and one repository li
     assert.equal(menus.length, 2);
     for (const nav of menus) {
       assert.equal(nav.match(/ aria-current=/gu)?.length, 1);
-      assert.equal(nav.match(/<a /gu)?.length, 5);
     }
+    // The family menu, then the Kamishibai one.
+    assert.deepEqual(
+      menus.map((nav) => nav.match(/<a /gu)?.length),
+      [6, 5],
+    );
     assert.match(menus[0]!, /aria-current="(?:page|true)">紙芝居</u);
     const item = NAVIGATION_CONTRACT.items.find(
       ({ id }) => id === rule.current,

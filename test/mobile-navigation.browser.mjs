@@ -66,7 +66,7 @@ test("the static two-level header works with a keyboard and JavaScript disabled"
       await page.setViewportSize({ width: 1024, height: 768 });
       assert.ok(await toggle.isHidden());
       assert.ok(await family.isVisible());
-      assert.equal(await family.getByRole("link").count(), 5);
+      assert.equal(await family.getByRole("link").count(), 6);
       await page.close();
     });
   }
