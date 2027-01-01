@@ -39,7 +39,7 @@
   "publishConfig": {
     "access": "public"
   },
-  "packageManager": "pnpm@11.18.0",
+  "packageManager": "pnpm@12.31.0",
   "scripts": {
     "build": "tsc --project tsconfig.build.json && node scripts/emit-css.mjs && node scripts/bundle.mjs",
     "clean": "rm -rf dist",
